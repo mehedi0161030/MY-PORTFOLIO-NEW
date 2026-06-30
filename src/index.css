@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-gold-metallic: #D4AF37;
+  --color-gold-royal: #C9A227;
+  --color-gold-champagne: #F7E7B5;
+  --color-black-pure: #050505;
+  --color-black-deep: #0A0A0A;
+  --color-charcoal-rich: #111111;
+}
+
+/* Base resets & customizations */
+body {
+  background-color: #050505;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom ambient breathing lighting styling */
+@keyframes float-light-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.55;
+  }
+  33% {
+    transform: translate(30px, -45px) scale(1.1);
+    opacity: 0.7;
+  }
+  66% {
+    transform: translate(-25px, 40px) scale(0.9);
+    opacity: 0.45;
+  }
+}
+
+@keyframes float-light-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1.05);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-45px, 30px) scale(0.95);
+    opacity: 0.65;
+  }
+}
+
+@keyframes float-light-3 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(45px, -25px) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes gold-shine-sweep {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes slow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes border-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float-1 {
+  animation: float-light-1 30s infinite ease-in-out;
+}
+
+.animate-float-2 {
+  animation: float-light-2 35s infinite ease-in-out;
+}
+
+.animate-float-3 {
+  animation: float-light-3 32s infinite ease-in-out;
+}
+
+.animate-slow-pulse {
+  animation: slow-pulse 12s infinite ease-in-out;
+}
+
+/* Premium After Effects Deep Glow Simulation - Editorial Variant */
+.gold-glow-text {
+  text-shadow: 
+    0 0 15px rgba(212, 175, 55, 0.4),
+    0 0 35px rgba(212, 175, 55, 0.15);
+}
+
+.gold-glow-text-bright {
+  text-shadow: 
+    0 0 20px rgba(247, 231, 181, 0.5),
+    0 0 45px rgba(212, 175, 55, 0.25);
+}
+
+.gold-glow-box {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.1), 0 0 40px rgba(212, 175, 55, 0.05);
+}
+
+.gold-glow-box-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-glow-box-hover:hover {
+  box-shadow: 
+    0 0 30px rgba(212, 175, 55, 0.25),
+    0 0 60px rgba(212, 175, 55, 0.12);
+}
+
+/* Editorial Glassmorphism Classes with Crisp Borders (radius: 4px / 8px for architecture feel) */
+.luxury-glass {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 4px;
+}
+
+.luxury-glass:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.luxury-glass-bright {
+  background: rgba(14, 14, 14, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 4px;
+}
+
+/* Video Frame Reflections & Shines */
+.shine-sweep-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-sweep {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(247, 231, 181, 0.18) 50%,
+    rgba(255, 255, 255, 0.05) 75%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.shine-sweep-container:hover .shine-sweep {
+  animation: gold-shine-sweep 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Subtly animated gradient border */
+.animate-border-gradient {
+  background-size: 200% 200%;
+  animation: border-shimmer 6s linear infinite;
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Highlight sweep animation for buttons */
+.reflection-btn {
+  position: relative;
+  overflow: hidden;
+}
+.reflection-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 25%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-30deg);
+  transition: .75s;
+}
+.reflection-btn:hover::after {
+  left: 125%;
+}
+
+/* Premium Gold Metallic text fill style for headings */
+.editorial-gold-text {
+  background: linear-gradient(135deg, #F7E7B5 0%, #D4AF37 45%, #C9A227 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

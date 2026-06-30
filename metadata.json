@@ -1,0 +1,6 @@
+{
+  "name": "Video Editor Portfolio",
+  "description": "An ultra-premium, high-end luxury portfolio website for an elite professional video editor, showcasing 9 cinematic panels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
